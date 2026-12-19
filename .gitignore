@@ -1,0 +1,27 @@
+# Derleme ve IDE klasorleri
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.log
+*.tmp
+
+# Gizli bilgiler ve API anahtarlari (ASLA repoya yuklemeyin)
+.env
+.env.*
+*.env
+appsettings.local.json
+appsettings.*.local.json
+secrets.json
+*.key
+api_key*.txt
+
+# Isletim sistemi dosyalari
+.DS_Store
+Thumbs.db
+desktop.ini
