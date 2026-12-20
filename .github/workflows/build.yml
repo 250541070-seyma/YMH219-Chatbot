@@ -1,0 +1,26 @@
+name: Build WinForms
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Kaynak kodlari al
+        uses: actions/checkout@v4
+
+      - name: .NET 8 SDK kur
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Bagimliliklari geri yukle
+        run: dotnet restore YMH219-Chatbot.sln
+
+      - name: Release derlemesi al
+        run: dotnet build YMH219-Chatbot.sln --no-restore -c Release
